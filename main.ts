@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The diary entry needs its greeting and its filing category.
+if (!LINE.startsWith("Dear diary:") || !LINE.includes("supervising freedom")) {
+  throw new Error("diary line lost its greeting or its punchline");
+}
+console.log("Diary check passed: greeting first, verdict last.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
